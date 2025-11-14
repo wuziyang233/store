@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wzy.store.mapper.UserMapper">
+    <!--配合完成名称不一致的映射，这里没有使用驼峰，uid字段（主键）是不能省略的-->
+    <resultMap id="UserEntityMap" type="com.wzy.store.entity.User">
+        <id column="uid" property="uid"></id>
+        <result column="is_delete" property="isDelete"></result>
+        <result column="created_user" property="createdUser"></result>
+        <result column="created_time" property="createdTime"></result>
+        <result column="modified_time" property="modifiedTime"></result>
+        <result column="modified_user" property="modifiedUser"></result>
+    </resultMap>
+
+    <insert id="insert">
+        insert into t_user (username, password, salt, phone, email, gender, avatar, is_delete,
+                            created_user, created_time, modified_user, modified_time)
+        values (#{username}, #{password}, #{salt}, #{phone}, #{email}, #{gender}, #{avatar}, #{isDelete}, #{createdUser}, #{createdTime}, #{modifiedUser}, #{modifiedTime})
+
+
+    </insert>
+
+    <select id="FindByUsername" resultMap="UserEntityMap">
+        select * from t_user where username = #{username}
+    </select>
+</mapper>
